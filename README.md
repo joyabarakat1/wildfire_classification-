@@ -8,11 +8,24 @@ Karen C. Short's FPA FOD, sixth edition (1992-2020), US Forest Service. DOI: htt
 
 [Download the SQLite archive](https://www.datalumos.org/datalumos/project/249023/version/V2/view) and extract `FPA_FOD_20221014.sqlite`. The raw database is not included. Cleaning retains 213,463 California records with known broad cause.
 
-## Models and evaluation
+## Final results
 
-NumPy logistic regression is implemented from scratch. Calendar-only and calendar-plus-location models are compared with and without balanced training weights, against a majority baseline. A random forest is planned.
+Class-weighted neural networks trained on 1992–2014 fires were selected on 2015–2017 validation records. The selected architecture had three ReLU layers (8, 4 and 2 units). Its calendar-only and calendar-plus-location versions were frozen before evaluation on 15,248 test fires from 2018–2020.
 
-Training: 1992-2014. Validation: 2015-2017. Test: 2018-2020, not yet scored. All initial thresholds are 0.5. Validation macro-F1 is 0.453 vs 0.672 without weights, and 0.540 vs 0.695 with balanced weights. These are initial comparisons, not optimally tuned models.
+| Test measure | Calendar only | Calendar + location |
+|---|---:|---:|
+| Macro-F1 | 0.565 | 0.752 |
+| Accuracy | 71.4% | 88.4% |
+| Natural precision | 20.3% | 44.7% |
+| Natural recall | 65.6% | 79.2% |
+
+Adding coordinates improved test macro-F1 by **0.188** using unrounded scores, exceeding the 0.03 goal. The location model identified 1,180 of 1,490 Natural fires. Its Natural recall was 42.8% south of 37°N and 85.8% farther north (including 37°N).
+
+![Training and validation loss by epoch for four weighted MLP architectures](results/final/learning_curves.png)
+
+Each panel compares training and validation on the same unweighted log-loss scale. All four location networks trained with a weighted objective for 150 epochs. Both curves fluctuated late in training, so the rise in validation loss alone does not establish overfitting.
+
+[Validation comparison](results/final/validation.csv) · [Final test and regional counts](results/final/test.csv) · [Per-epoch losses](results/final/learning_curves.csv) · [All final experiment files](results/final/)
 
 ## Files
 
@@ -37,3 +50,4 @@ Replace the example path with your extracted database path. These commands regen
 ## Limitations
 
 Reported causes may contain errors, and excluding unknown causes can introduce bias. Geographic patterns may partly reflect agency reporting practices. Class proportions change over time, so validation performance may not transfer to test. Results cannot assign responsibility for an individual fire.
+

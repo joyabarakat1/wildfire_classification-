@@ -1,0 +1,52 @@
+[
+  {
+    "model": "8-4-2 relu",
+    "features": "Calendar",
+    "epochs": 21,
+    "cutoff": 0.6,
+    "accuracy": 0.6858591035935987,
+    "balanced_accuracy": 0.6553258190585041,
+    "macro_f1": 0.5930045289473534,
+    "natural_precision": 0.2962722852512156,
+    "natural_recall": 0.608927381745503,
+    "natural_f1": 0.3986044483209769,
+    "human_precision": 0.8969180788480112,
+    "human_recall": 0.7017242563715052,
+    "human_f1": 0.78740460957373,
+    "confusion_matrix": [
+      [
+        1828,
+        1174
+      ],
+      [
+        4342,
+        10215
+      ]
+    ]
+  },
+  {
+    "model": "8-4-2 relu",
+    "features": "Calendar + location",
+    "epochs": 150,
+    "cutoff": 0.7,
+    "accuracy": 0.865254285551569,
+    "balanced_accuracy": 0.8210316224804357,
+    "macro_f1": 0.7864399995246065,
+    "natural_precision": 0.5817480719794345,
+    "natural_recall": 0.7538307794803465,
+    "natural_f1": 0.6567034242600117,
+    "human_precision": 0.9459360596971249,
+    "human_recall": 0.8882324654805248,
+    "human_f1": 0.9161765747892013,
+    "confusion_matrix": [
+      [
+        2263,
+        739
+      ],
+      [
+        1627,
+        12930
+      ]
+    ]
+  }
+]
