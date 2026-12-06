@@ -47,7 +47,7 @@ python code/make_figures.py --database "C:/path/to/FPA_FOD_20221014.sqlite" --ou
 python code/train_numpy_baselines.py --database "C:/path/to/FPA_FOD_20221014.sqlite" --output results
 ```
 
-Replace the example path with your extracted database path. These commands regenerate outputs, so choose other output folders if you want to preserve existing results. No GPU is needed. Scikit-learn and matplotlib are optional dependencies only for running `baseline.py` directly.
+Replace the example path with your extracted database path. These commands regenerate outputs, so choose other output folders if you want to preserve existing results. No GPU is needed.
 
 To reproduce the final neural-network experiment, put the SQLite file in the repository root and run the following commands from that folder:
 
@@ -62,3 +62,23 @@ The first command fits the networks. The second uses the archived weights to rep
 
 Reported causes may contain errors, and excluding unknown causes can introduce bias. Geographic patterns may partly reflect agency reporting practices. Class proportions change over time, so validation performance may not transfer to test. Results cannot assign responsibility for an individual fire.
 
+
+## Report calculations
+
+| Result | Files |
+|---|---|
+| Filtering and splits | [Data audit](results/data_audit.json), [split counts](results/split_statistics.csv) |
+| Baselines and seasonal recall | [Logistic results](results/baseline_metrics.csv), [forest results](results/forest_validation.csv), [forest error groups](results/forest_validation_errors.csv) |
+| Coordinate ablations | [Training script](code/coordinate_ablations.py), [validation scores](results/final/ablations.csv) |
+| Neural-network selection and Figure 1 | [Initial networks](results/final/mlp_validation_all_cutoffs.csv), [architecture results](results/final/validation.csv), [epoch losses](results/final/learning_curves.csv), [figure](figures/final_learning_curve.pdf) |
+| Held-out scores and Figure 2 | [Confusion matrices](results/final/test.csv), [monthly counts](results/final/monthly_errors.csv), [latitude checks](results/final/regional_errors.csv), [map](figures/test_natural_locations.pdf) |
+| Uncertainty | [Bootstrap interval](results/final/month_bootstrap.csv), [calculation](code/test_errors.py) |
+
+The confusion matrices list Natural first and Human second. Rows are recorded labels and columns are predictions.
+
+To check the ablations and regenerate the plotted data on the original splits:
+
+~~~bash
+python code/coordinate_ablations.py --database FPA_FOD_20221014.sqlite --output outputs/ablations.csv
+python code/plot_report_figures.py --database FPA_FOD_20221014.sqlite --results results/final --output outputs/figures
+~~~
