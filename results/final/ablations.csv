@@ -1,0 +1,6 @@
+inputs,validation_macro_f1
+Calendar only,0.5398568305634005
+Calendar + latitude,0.5975054315362944
+Calendar + longitude,0.5467873126153501
+Coordinates only,0.6738101470793075
+Calendar + both,0.6947217985312351

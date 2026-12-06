@@ -1,0 +1,7 @@
+north,calendar_tp,calendar_fp,calendar_fn,calendar_tn,location_tp,location_fp,location_fn,location_tn,latitude_boundary
+False,47,1316,89,3645,22,173,114,4788,36
+True,930,2530,424,6267,1158,1287,196,7510,36
+False,93,1734,136,4688,98,244,131,6178,37
+True,884,2112,377,5224,1082,1216,179,6120,37
+False,175,2421,188,6313,193,402,170,8332,38
+True,802,1425,325,3599,987,1058,140,3966,38

@@ -19,13 +19,15 @@ Class-weighted neural networks trained on 1992–2014 fires were selected on 201
 | Natural precision | 20.3% | 44.7% |
 | Natural recall | 65.6% | 79.2% |
 
-Adding coordinates improved test macro-F1 by **0.188** using unrounded scores, exceeding the 0.03 goal. The location model identified 1,180 of 1,490 Natural fires. Its Natural recall was 42.8% south of 37°N and 85.8% farther north (including 37°N).
+Adding coordinates improved test macro-F1 by **0.188** using unrounded scores, exceeding the 0.03 goal. The location model found 203 more Natural fires and produced 2,386 fewer false alarms. A paired bootstrap over the 36 test months gave a 95% interval of +0.100 to +0.265 for the macro-F1 gain. Its Natural recall was 42.8% south of 37°N and 85.8% farther north (including 37°N).
 
 ![Training and validation loss by epoch for four weighted MLP architectures](results/final/learning_curves.png)
 
 Each panel compares training and validation on the same unweighted log-loss scale. All four location networks trained with a weighted objective for 150 epochs. Both curves fluctuated late in training, so the rise in validation loss alone does not establish overfitting.
 
 [Validation comparison](results/final/validation.csv) · [Final test and regional counts](results/final/test.csv) · [Per-epoch losses](results/final/learning_curves.csv) · [All final experiment files](results/final/)
+
+[Monthly errors](results/final/monthly_errors.csv) · [Regional errors](results/final/regional_errors.csv) · [Month bootstrap](results/final/month_bootstrap.csv)
 
 ## Files
 
@@ -46,6 +48,15 @@ python code/train_numpy_baselines.py --database "C:/path/to/FPA_FOD_20221014.sql
 ```
 
 Replace the example path with your extracted database path. These commands regenerate outputs, so choose other output folders if you want to preserve existing results. No GPU is needed. Scikit-learn and matplotlib are optional dependencies only for running `baseline.py` directly.
+
+To reproduce the final neural-network experiment, put the SQLite file in the repository root and run the following commands from that folder:
+
+```bash
+python code/final_architecture.py
+python code/test_errors.py --database FPA_FOD_20221014.sqlite --frozen results/final/frozen --output outputs/checks
+```
+
+The first command fits the networks. The second uses the archived weights to reproduce the monthly counts, regional comparisons, and uncertainty interval without retraining. For the initial weighting and undersampling comparison, run `python code/prepare_sample.py` followed by `python code/train_four_mlps.py`.
 
 ## Limitations
 
